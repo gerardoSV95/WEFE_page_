@@ -28,3 +28,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code / tooling local
+.claude
+.agents/
+skills-lock.json
+
+# Este proyecto usa npm, no pnpm
+pnpm-lock.yaml
+pnpm-workspace.yaml
