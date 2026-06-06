@@ -34,7 +34,6 @@ const TechStack = () => {
         >
             <div className="container">
                 <div className="section-heading text-center">
-                    <span className="eyebrow">Stack</span>
                     <h2>El stack con el que construimos.</h2>
                     <p>
                         Elegimos cada herramienta según el problema, no según

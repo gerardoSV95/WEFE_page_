@@ -64,7 +64,7 @@ const services = [
     {
         title: 'Customer Success y Adopción',
         benefit:
-            'Que la plataforma se use de verdad — no que junte polvo después del lanzamiento.',
+            'Que la plataforma se use de verdad, no que junte polvo después del lanzamiento.',
         deliverables: [
             'Plan de adopción con métricas claras',
             'Capacitación de tu equipo interno',
@@ -93,7 +93,7 @@ const Services = () => {
                     <h2>En qué te podemos ayudar.</h2>
                     <p>
                         Cinco áreas donde tenemos la experiencia para
-                        acompañarte — desde la primera conversación hasta que
+                        acompañarte, desde la primera conversación hasta que
                         tu producto esté en uso real.
                     </p>
                 </div>

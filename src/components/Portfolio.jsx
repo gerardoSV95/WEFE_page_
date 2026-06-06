@@ -24,7 +24,7 @@ const projects = [
         client: 'Gobierno del Estado de Puebla',
         title: 'Gestor de Contenido Gubernamental',
         description:
-            'Detrás de la app turística oficial del Gobierno de Puebla hay un panel que construimos nosotros. Desde ahí, el equipo del gobierno publica hoteles, restaurantes, festivales y sitios emblemáticos de los Pueblos Mágicos — con imágenes — sin tocar una sola línea de código.',
+            'Detrás de la app turística oficial del Gobierno de Puebla hay un panel que construimos nosotros. Desde ahí, el equipo del gobierno publica hoteles, restaurantes, festivales y sitios emblemáticos de los Pueblos Mágicos, con imágenes, sin tocar una sola línea de código.',
         tags: ['React', 'Laravel', 'PostgreSQL'],
         layout: 'col-span-12 aspect-4-3',
     },
@@ -41,11 +41,10 @@ const Portfolio = () => {
         >
             <div className="container">
                 <div className="section-heading">
-                    <span className="eyebrow">Portafolio</span>
                     <h2>Nuestro trabajo.</h2>
                     <p>
                         Tres proyectos reales, entregados con dedicación total.
-                        Cada uno refleja cómo trabajamos — con cuidado en cada detalle.
+                        Cada uno refleja cómo trabajamos: con cuidado en cada detalle.
                     </p>
                 </div>
                 <div className="grid-12">
@@ -55,7 +54,7 @@ const Portfolio = () => {
                             key={project.title}
                             className={`portfolio-card ${project.layout}`}
                             style={{ transitionDelay: `${idx * 80}ms` }}
-                            aria-label={`${project.title} — ${project.description}`}
+                            aria-label={`${project.title}. ${project.description}`}
                         >
                             <img src={project.image} alt={project.title} loading="lazy" />
                             <div className="portfolio-card-info">

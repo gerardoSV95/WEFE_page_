@@ -50,11 +50,10 @@ const Faq = () => {
         >
             <div className="container">
                 <div className="section-heading">
-                    <span className="eyebrow">Preguntas</span>
                     <h2>Lo que más nos preguntan.</h2>
                     <p>
                         Si tu duda no está aquí,{' '}
-                        <a href="#contacto">escríbenos</a> — respondemos en
+                        <a href="#contacto">escríbenos</a> y respondemos en
                         menos de 24 horas.
                     </p>
                 </div>

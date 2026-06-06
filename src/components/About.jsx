@@ -4,7 +4,7 @@ const cards = [
     {
         title: 'Un dueño del proyecto, no un intermediario',
         description:
-            'Tu primer contacto es un Project Manager dedicado con metodología sólida de Customer Success. Coordina entre tu negocio y los desarrolladores, traduce requerimientos a tareas concretas y mide adopción real — no solo entrega.',
+            'Tu primer contacto es un Project Manager dedicado con metodología sólida de Customer Success. Coordina entre tu negocio y los desarrolladores, traduce requerimientos a tareas concretas y mide adopción real, no solo entrega.',
     },
     {
         title: 'Cotización cerrada, sin sorpresas',
@@ -14,7 +14,7 @@ const cards = [
     {
         title: 'Entregas semanales, no slides',
         description:
-            'Cada semana ves el avance corriendo en un entorno real — no diapositivas con porcentajes. Si algo no encaja, lo corregimos antes de que se acumule en deuda técnica.',
+            'Cada semana ves el avance corriendo en un entorno real, no diapositivas con porcentajes. Si algo no encaja, lo corregimos antes de que se acumule en deuda técnica.',
     },
 ];
 
@@ -29,10 +29,9 @@ const About = () => {
         >
             <div className="container">
                 <div className="section-heading">
-                    <span className="eyebrow">Por qué nosotros</span>
                     <h2>Tres compromisos que no negociamos.</h2>
                     <p className="about-intro">
-                        No son slogans — son las reglas con las que trabajamos
+                        No son slogans. Son las reglas con las que trabajamos
                         en todos los proyectos, sin importar el tamaño. Si
                         alguna no encaja contigo, mejor no empezar.
                     </p>
