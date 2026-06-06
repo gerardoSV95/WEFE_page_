@@ -38,7 +38,6 @@ const Process = () => {
         >
             <div className="container">
                 <div className="section-heading">
-                    <span className="eyebrow">Proceso</span>
                     <h2>Cómo trabajamos contigo.</h2>
                     <p>
                         Un proceso claro y predecible, con comunicación

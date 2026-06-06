@@ -32,9 +32,6 @@ const Hero = () => {
                                 Ver portafolio
                             </a>
                         </div>
-                        <span className="hero-badge">
-                            Disponible para proyectos nuevos · Hablemos esta semana
-                        </span>
                     </div>
 
                     <aside
@@ -42,14 +39,10 @@ const Hero = () => {
                         style={{ transitionDelay: '120ms' }}
                         aria-hidden="true"
                     >
-                        <div className="hero-side-number">
-                            01
-                            <small>Capítulo / Inicio</small>
-                        </div>
                         <blockquote className="hero-pull">
                             <strong>Tu proyecto no es un ticket.</strong>
-                            Es el trabajo más importante que tenemos —
-                            y lo tratamos como tal.
+                            Es el trabajo más importante que tenemos, y lo
+                            tratamos como tal.
                         </blockquote>
                     </aside>
                 </div>
