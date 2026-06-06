@@ -23,8 +23,8 @@
   --black-alpha-color: rgba(17, 24, 39, 0.5);
 
   /* Type */
-  --font: "Raleway", sans-serif;
-  --font-display: "Raleway", sans-serif;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
   --type-display-xl: clamp(3rem, 8vw, 7rem);
   --type-display-lg: clamp(2rem, 5vw, 4rem);
   --type-display-md: clamp(1.5rem, 3vw, 2.5rem);
@@ -57,6 +57,9 @@ html {
   font-family: var(--font);
   font-size: 16px;
   scroll-behavior: smooth;
+  /* Los anclas (#servicios, #contacto…) caen debajo del header sticky en
+     lugar de quedar ocultos detrás de él. */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 *,
@@ -87,9 +90,11 @@ a:hover {
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   color: var(--title-color);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--type-display-xl); }
@@ -108,6 +113,17 @@ img {
 p {
   line-height: 1.7;
   margin: 0;
+  text-wrap: pretty;
+}
+
+/* Foco visible por teclado en todos los elementos interactivos. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 /* ============================================================
@@ -133,7 +149,7 @@ p {
 }
 .section-heading h2 {
   font-size: var(--type-display-lg);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
@@ -243,6 +259,10 @@ p {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
 .btn-primary:disabled {
   cursor: not-allowed;
   opacity: 0.7;
@@ -260,6 +280,9 @@ p {
   border-color: var(--second-color);
   background-color: var(--gray-light-color);
 }
+.btn-ghost:active {
+  transform: scale(0.98);
+}
 
 .eyebrow {
   display: inline-flex;
@@ -273,13 +296,6 @@ p {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--first-color);
 }
 
 .chip {
@@ -437,7 +453,28 @@ p {
    Hero
    ============================================================ */
 .hero {
+  position: relative;
   padding: clamp(3rem, 8vw, 7rem) 0;
+  isolation: isolate;
+}
+/* Profundidad ambiental: glow esmeralda + leve sombra de grafito, detrás del contenido. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      60% 50% at 80% 8%,
+      rgba(16, 185, 129, 0.12) 0%,
+      rgba(16, 185, 129, 0) 70%
+    ),
+    radial-gradient(
+      45% 55% at 2% 95%,
+      rgba(17, 24, 39, 0.05) 0%,
+      rgba(17, 24, 39, 0) 70%
+    );
 }
 
 .hero-content {
@@ -451,7 +488,7 @@ p {
 
 .hero-title {
   font-size: var(--type-display-xl);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.95;
   margin: 0 0 1.5rem;
@@ -502,15 +539,20 @@ p {
   border-left: 1px solid rgba(17, 24, 39, 0.08);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   min-height: 320px;
 }
+.hero-pull:first-child {
+  margin-top: 0;
+}
 .hero-side-number {
+  font-family: var(--font-display);
   font-size: clamp(6rem, 14vw, 12rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.06em;
   color: var(--second-color);
+  font-variant-numeric: tabular-nums;
 }
 .hero-side-number small {
   display: block;
@@ -534,7 +576,7 @@ p {
 .hero-pull strong {
   display: block;
   font-style: normal;
-  font-weight: 900;
+  font-weight: 700;
   font-size: 1.5rem;
   letter-spacing: -0.02em;
   color: var(--first-color);
@@ -560,7 +602,7 @@ p {
 }
 .stat-value {
   font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--white-color);
@@ -738,12 +780,14 @@ p {
   background-color: var(--white-color);
 }
 .step-number {
+  font-family: var(--font-display);
   font-size: 2.75rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
   color: var(--first-color);
   line-height: 1;
   margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
 }
 .process-step h3 {
   font-size: 1.25rem;
@@ -1211,8 +1255,9 @@ p {
   color: var(--first-color);
 }
 .footer-brand-name {
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--white-color);
   margin-bottom: 0.75rem;
